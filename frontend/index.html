@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShortIt — Shorten, track, and control your links</title>
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+  <header class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-mark">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+          </svg>
+        </span>
+        <span class="logo-text"><span class="brand-gradient">Short</span><span class="brand-solid">It</span></span>
+      </a>
+      <nav class="nav-links">
+        <a href="#features">Features</a>
+        <a href="login.html" class="nav-login">Log in</a>
+        <a href="signup.html" class="btn btn-primary btn-small">Create free account</a>
+
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-text">
+        <p class="eyebrow">URL SHORTENER · REST API</p>
+        <h1>Long links,<br>short work.</h1>
+        <p class="hero-sub">Paste any link and get a short one back — with custom aliases, click analytics, and expiry dates, all backed by a real authenticated API.</p>
+        <div class="hero-actions">
+          <a href="signup.html" class="btn btn-primary btn-large">Create free account</a>
+          <a href="login.html" class="btn btn-ghost btn-large">Log in</a>
+        </div>
+        <p class="stack-line">Built with Node.js · Express · MongoDB · JWT</p>
+      </div>
+
+      <div class="hero-visual">
+        <div class="terminal">
+          <div class="terminal-bar">
+            <span class="t-dot"></span><span class="t-dot"></span><span class="t-dot"></span>
+            <span class="terminal-title">shorten.request.js</span>
+          </div>
+          <pre class="terminal-body"><code><span class="c-comment">// request</span>
+<span class="c-key">POST</span> <span class="c-str">/shorten</span>
+{
+  <span class="c-prop">"originalUrl"</span>:
+    <span class="c-str">"https://internshipportal.com/apply/2026"</span>,
+  <span class="c-prop">"customAlias"</span>: <span class="c-str">"resume"</span>
+}
+
+<span class="c-comment">// response</span> <span class="c-ok">201 Created</span>
+{
+  <span class="c-prop">"shortUrl"</span>: <span class="c-str">"short.it/resume"</span>,
+  <span class="c-prop">"clicks"</span>: <span class="c-num">0</span>
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="features" id="features">
+      <p class="eyebrow eyebrow-center">What you get</p>
+      <h2 class="section-title">Every link, fully under your control</h2>
+
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M9 12h6M8 6h4a4 4 0 0 1 0 8H8a4 4 0 0 1 0-8Zm8 0h-4a4 4 0 0 0 0 8h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </div>
+          <h3>Custom aliases</h3>
+          <p>Name your links yourself — <span class="mono">short.it/my-resume</span> instead of a random string of letters.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 20V10M12 20V4M20 20v-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </div>
+          <h3>Click analytics</h3>
+          <p>See exactly how many times each link gets opened, tracked from the moment it's created.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </div>
+          <h3>Link expiry</h3>
+          <p>Set a link to stop working after a date you choose. No stale links floating around.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 15v6M9 21h6M6 3h12l-1 8a5 5 0 0 1-10 0L6 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          </div>
+          <h3>Full authentication</h3>
+          <p>Sign up, log in, and every link you create is tied to your account with a JWT-secured API.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <h2>Start shortening links in seconds.</h2>
+      <a href="signup.html" class="btn btn-primary btn-large">Create free account</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Built by Niyati Gupta · ShortIt</p>
+    <p class="footer-stack">Node.js · Express · MongoDB · JWT</p>
+  </footer>
+
+
+</body>
+</html>

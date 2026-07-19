@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Log in — ShortIt</title>
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+  <header class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-mark">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+          </svg>
+        </span>
+        <span class="logo-text"><span class="brand-gradient">Short</span><span class="brand-solid">It</span></span>
+      </a>
+      <nav class="nav-links">
+        <span class="auth-hint">New here?</span>
+        <a href="signup.html" class="btn btn-primary btn-small">Create free account</a>
+
+      </nav>
+    </div>
+  </header>
+
+  <main class="auth-wrap">
+    <div class="auth-card">
+      <p class="eyebrow">WELCOME BACK</p>
+      <h1 class="auth-title">Log in to ShortIt</h1>
+      <p class="auth-sub">Access your links, aliases, and click stats.</p>
+
+      <form id="loginForm" class="auth-form">
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="you@example.com" required>
+
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="••••••••" required>
+
+        <p id="errorMsg" class="form-error"></p>
+
+        <button type="submit" class="btn btn-full" id="loginBtn">Log in</button>
+      </form>
+
+      <p class="auth-footer-link">Don't have an account? <a href="signup.html">Sign up</a></p>
+    </div>
+  </main>
+
+  <script>
+    const API_BASE = 'http://localhost:3000';
+    const loginForm = document.getElementById('loginForm');
+    const errorMsg = document.getElementById('errorMsg');
+    const loginBtn = document.getElementById('loginBtn');
+
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+
+      errorMsg.textContent = '';
+      loginBtn.disabled = true;
+      loginBtn.textContent = 'Logging in...';
+
+      try {
+        const response = await fetch(`${API_BASE}/login`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          errorMsg.textContent = data.error || 'Login failed';
+          loginBtn.disabled = false;
+          loginBtn.textContent = 'Log in';
+          return;
+        }
+
+        localStorage.setItem('token', data.token);
+        localStorage.setItem('user', JSON.stringify(data.user));
+
+        window.location.href = 'dashboard.html';
+
+      } catch (error) {
+        errorMsg.textContent = 'Could not reach the server. Is it running?';
+        loginBtn.disabled = false;
+        loginBtn.textContent = 'Log in';
+      }
+    });
+
+
+  </script>
+
+</body>
+</html>
